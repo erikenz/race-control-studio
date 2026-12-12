@@ -1,10 +1,12 @@
-import { type ComponentType, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { ComponentType } from "react";
+import { useTranslation } from "react-i18next";
+
 import { RadioAlert } from "@/components/alerts/radio-alert";
 import type { AlertProps } from "@/components/alerts/shared";
 import { Label } from "@/components/ui/label";
 import { BG_CLASSES, resolveHeading } from "@/lib/alert-utils";
 import { TEST_VALUES, useAppStore } from "@/lib/store";
-import { useTranslation } from "react-i18next";
 
 function AlertPreviewFeed({
   AlertComponent,
@@ -26,6 +28,7 @@ function AlertPreviewFeed({
   const headingTemplate = useAppStore((s) => s.headingTemplate);
   const detailTemplate = useAppStore((s) => s.detailTemplate);
   const activePreviewTeam = useAppStore((s) => s.activePreviewTeam);
+
   const heading = resolveHeading(
     headingTemplate,
     name,
@@ -34,6 +37,7 @@ function AlertPreviewFeed({
     TEST_VALUES.amount,
     provider
   );
+
   const resolvedDetail = resolveHeading(
     detailTemplate,
     name,
@@ -42,6 +46,7 @@ function AlertPreviewFeed({
     TEST_VALUES.amount,
     provider
   );
+
   const bgClass = BG_CLASSES[bgColor] || "bg-grid-pattern bg-slate-900";
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -51,28 +56,33 @@ function AlertPreviewFeed({
     const updateScale = () => {
       if (containerRef.current) {
         const width = containerRef.current.clientWidth;
+
         if (width > 0) {
           setScale(width / 1920);
         }
       }
     };
+
     updateScale();
     const observer = new ResizeObserver(updateScale);
+
     if (containerRef.current) {
       observer.observe(containerRef.current);
     }
+
     return () => observer.disconnect();
   }, []);
 
   const allowsMessage = ["subscription", "tip-donate", "kicks"].includes(
     selectedTemplate
   );
+
   const showRadio = allowsMessage && message.trim() !== "";
 
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <h2 className="flex items-center gap-1.5 font-bold font-mono text-slate-350 text-xs uppercase tracking-wider">
+        <h2 className="text-slate-350 flex items-center gap-1.5 font-mono text-xs font-bold tracking-wider uppercase">
           <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
           {t("preview.title")}
         </h2>
@@ -80,10 +90,10 @@ function AlertPreviewFeed({
         {/* Viewport Settings */}
         <div className="flex flex-wrap items-center gap-4">
           {/* Background Selector */}
-          <div className="flex flex-wrap items-center gap-1 rounded-lg border border-slate-800 bg-slate-955 p-0.5">
+          <div className="bg-slate-955 flex flex-wrap items-center gap-1 rounded-lg border border-slate-800 p-0.5">
             {(["chroma", "grid", "black"] as const).map((bg) => (
               <button
-                className={`rounded px-2.5 py-1 font-bold font-mono text-[10px] uppercase transition ${
+                className={`rounded px-2.5 py-1 font-mono text-[10px] font-bold uppercase transition ${
                   bgColor === bg
                     ? "bg-[#e10600] text-white"
                     : "text-slate-400 hover:text-slate-200"
@@ -104,13 +114,13 @@ function AlertPreviewFeed({
             <input
               aria-label="Alignment Grid"
               checked={showGrid}
-              className="h-4 w-4 cursor-pointer rounded border border-slate-800 bg-slate-955 text-[#DF0631] accent-[#DF0631] focus:ring-1 focus:ring-red-500"
+              className="bg-slate-955 h-4 w-4 cursor-pointer rounded border border-slate-800 text-[#DF0631] accent-[#DF0631] focus:ring-1 focus:ring-red-500"
               id="grid-toggle"
               onChange={(e) => setShowGrid(e.target.checked)}
               type="checkbox"
             />
             <Label
-              className="cursor-pointer select-none font-mono text-[10px] text-slate-400 uppercase hover:text-slate-200"
+              className="cursor-pointer font-mono text-[10px] text-slate-400 uppercase select-none hover:text-slate-200"
               htmlFor="grid-toggle"
             >
               {t("preview.alignmentGrid")}
@@ -131,14 +141,14 @@ function AlertPreviewFeed({
           {/* Calibration lines */}
           {showGrid && (
             <div className="pointer-events-none absolute inset-0 z-10">
-              <div className="absolute top-1/2 right-0 left-0 h-px border-white/10 border-t border-dashed bg-white/20" />
-              <div className="absolute top-0 bottom-0 left-1/2 w-px border-white/10 border-l border-dashed bg-white/20" />
-              <div className="pointer-events-none absolute top-1/4 right-1/4 bottom-1/4 left-1/4 rounded border border-white/5 border-dashed" />
+              <div className="absolute top-1/2 right-0 left-0 h-px border-t border-dashed border-white/10 bg-white/20" />
+              <div className="absolute top-0 bottom-0 left-1/2 w-px border-l border-dashed border-white/10 bg-white/20" />
+              <div className="pointer-events-none absolute top-1/4 right-1/4 bottom-1/4 left-1/4 rounded border border-dashed border-white/5" />
             </div>
           )}
 
           {/* Scanlines / Television Effect overlay */}
-          <div className="pointer-events-none absolute inset-0 z-20 bg-scanlines opacity-[0.04]" />
+          <div className="bg-scanlines pointer-events-none absolute inset-0 z-20 opacity-[0.04]" />
 
           {/* Persistent mode style overrides inside simulator */}
           {persistent && (
@@ -204,26 +214,27 @@ export function PreviewPanel({
 }) {
   const { t } = useTranslation();
   const showCode = useAppStore((s) => s.showCode);
+
   return (
     <div className="flex flex-col gap-4 lg:col-span-6 xl:col-span-6">
       <AlertPreviewFeed AlertComponent={AlertComponent} />
 
       {/* Code Inspection Area */}
       {showCode && (
-        <div className="relative flex flex-col gap-3 rounded-xl border border-slate-850 bg-slate-955 p-4 shadow-inner">
-          <div className="flex items-center justify-between border-slate-900 border-b pb-2">
-            <span className="font-bold font-mono text-slate-400 text-xs uppercase tracking-wider">
+        <div className="border-slate-850 bg-slate-955 relative flex flex-col gap-3 rounded-xl border p-4 shadow-inner">
+          <div className="flex items-center justify-between border-b border-slate-900 pb-2">
+            <span className="font-mono text-xs font-bold tracking-wider text-slate-400 uppercase">
               {t("codePanel.title")}
             </span>
             <button
-              className="font-bold font-mono text-[#DF0631] text-xs uppercase tracking-widest hover:text-red-400"
+              className="font-mono text-xs font-bold tracking-widest text-[#DF0631] uppercase hover:text-red-400"
               onClick={onCopyAction}
               type="button"
             >
               {t("codePanel.copyBtn")}
             </button>
           </div>
-          <pre className="scrollbar-thin scrollbar-thumb-slate-800 max-h-75 overflow-x-auto rounded-lg border border-slate-900/80 bg-slate-900/60 p-3 font-mono text-slate-355 text-xs">
+          <pre className="scrollbar-thin scrollbar-thumb-slate-800 text-slate-355 max-h-75 overflow-x-auto rounded-lg border border-slate-900/80 bg-slate-900/60 p-3 font-mono text-xs">
             <code>{compiledCode}</code>
           </pre>
         </div>

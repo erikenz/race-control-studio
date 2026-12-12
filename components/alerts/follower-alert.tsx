@@ -1,14 +1,10 @@
-import {
-  type AlertProps,
-  F1Logo,
-  f1LogoSvg,
-  fontLink,
-  sharedStyles,
-} from "./shared";
+import { F1Logo, f1LogoSvg, fontLink, sharedStyles } from "./shared";
+import type { AlertProps } from "./shared";
 
 export function FollowerAlert({ heading, name, text }: AlertProps) {
   const resolvedName = name.trim() || "PILOTO";
   const resolvedText = text || "NEW FOLLOWER";
+
   const resolvedHeading =
     heading || `RACE CONTROL: ${resolvedName.toUpperCase()} GRID ENTRY`;
 

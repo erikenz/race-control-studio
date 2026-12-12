@@ -15,34 +15,34 @@
   "languages": {
     "JavaScript": {
       "code_actions_on_format": {
-        "source.fixAll.biome": true,
-        "source.organizeImports.biome": true
+        "source.fixAll.oxc": true,
+        "source.organizeImports.oxc": true
       },
       "formatter": {
         "language_server": {
-          "name": "biome"
+          "name": "oxc"
         }
       }
     },
     "TSX": {
       "code_actions_on_format": {
-        "source.fixAll.biome": true,
-        "source.organizeImports.biome": true
+        "source.fixAll.oxc": true,
+        "source.organizeImports.oxc": true
       },
       "formatter": {
         "language_server": {
-          "name": "biome"
+          "name": "oxc"
         }
       }
     },
     "TypeScript": {
       "code_actions_on_format": {
-        "source.fixAll.biome": true,
-        "source.organizeImports.biome": true
+        "source.fixAll.oxc": true,
+        "source.organizeImports.oxc": true
       },
       "formatter": {
         "language_server": {
-          "name": "biome"
+          "name": "oxc"
         }
       }
     }

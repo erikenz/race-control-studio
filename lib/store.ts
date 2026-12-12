@@ -1,10 +1,12 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+
 import { TEAM_RADIO_CONFIGS } from "./radio-config";
 
 // --- Types ---
 
 export type RadioSkinMode = "specific" | "random-all" | "random-selected";
+
 export type ProviderType = "botrix" | "streamlabs";
 
 interface PresetData {
@@ -59,6 +61,7 @@ export type AppStore = AppState & AppActions;
 
 // --- Presets ---
 
+// oxlint-disable-next-line anti-slop/no-known-value-widening -- legacy preset map, reworked by the console refactor
 export const LOCALIZED_PRESETS: Record<string, Record<string, PresetData>> = {
   en: {
     followers: {
@@ -164,6 +167,7 @@ export const LOCALIZED_PRESETS: Record<string, Record<string, PresetData>> = {
 
 export const PRESETS: Record<string, PresetData> = LOCALIZED_PRESETS.en;
 
+// oxlint-disable-next-line anti-slop/no-known-value-widening -- indexed with dynamic string keys, reworked by the console refactor
 export const PRESET_LABELS: Record<string, string> = {
   followers: "Followers",
   "gift-sub": "Gift Sub",
@@ -191,23 +195,24 @@ const KNOWN_DEFAULT_HEADINGS = new Set([
   "RACE CONTROL: {messageTemplate}",
 ]);
 
-function isDefaultHeading(value: string): boolean {
-  return KNOWN_DEFAULT_HEADINGS.has(value.trim());
-}
+const isDefaultHeading = (value: string): boolean =>
+  KNOWN_DEFAULT_HEADINGS.has(value.trim());
 
 // --- Helpers ---
 
 const TEAM_KEYS = Object.keys(TEAM_RADIO_CONFIGS);
 
-function determinePreviewTeam(
+const determinePreviewTeam = (
   mode: RadioSkinMode,
   selectedSkins: string[],
   specificTeam: string
-): string {
+): string => {
   if (mode === "specific") {
     return specificTeam;
   }
+
   let pool: string[];
+
   if (mode === "random-all") {
     pool = TEAM_KEYS;
   } else if (selectedSkins.length > 0) {
@@ -215,8 +220,9 @@ function determinePreviewTeam(
   } else {
     pool = ["ferrari"];
   }
+
   return pool[Math.floor(Math.random() * pool.length)] || "ferrari";
-}
+};
 
 // --- Initial State ---
 
@@ -258,12 +264,16 @@ export const useAppStore = create<AppStore>()(
 
       loadPreset: (presetType) => {
         const state = get();
+
         const localePresets =
           LOCALIZED_PRESETS[state.locale] || LOCALIZED_PRESETS.en;
+
         const preset = localePresets[presetType];
+
         if (!preset) {
           return;
         }
+
         set({
           activePreset: presetType,
           activePreviewTeam: determinePreviewTeam(
@@ -287,11 +297,13 @@ export const useAppStore = create<AppStore>()(
 
       setLocale: (locale) => {
         const state = get();
+
         if (state.locale === locale) {
           return;
         }
 
         const localePresets = LOCALIZED_PRESETS[locale] || LOCALIZED_PRESETS.en;
+
         const targetPreset =
           localePresets[state.activePreset] || localePresets.subscription;
 
@@ -382,6 +394,7 @@ export const useAppStore = create<AppStore>()(
           showCode,
           showGrid,
         } = state;
+
         return {
           activePreset,
           activePreviewTeam,

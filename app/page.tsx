@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+
 import AlertPreviewPage from "@/app/page.client";
 
 export const metadata: Metadata = {
@@ -8,5 +9,8 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  // Standard Next.js server page rendering a client component; the react-doctor
+  // rule misreads the `.client` module suffix. Resolved by the console refactor.
+  // oxlint-disable-next-line react-doctor/react-router-no-client-module-in-server-render
   return <AlertPreviewPage />;
 }

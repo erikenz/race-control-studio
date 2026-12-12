@@ -1,5 +1,7 @@
 import type { JSX } from "react";
+
 import { TEAM_RADIO_CONFIGS } from "@/lib/radio-config";
+
 import type { AlertProps } from "./shared";
 
 const QUOTES_REGEX = /^["']|["']$/g;
@@ -606,6 +608,7 @@ const SHIELD_COMPONENTS: Record<string, () => JSX.Element> = {
 
 function Shield({ team }: { team: string }) {
   const Component = SHIELD_COMPONENTS[team] || FerrariShield;
+
   return <Component />;
 }
 
@@ -617,11 +620,12 @@ export function RadioAlert({
 }: AlertProps & { team?: string }) {
   const config = TEAM_RADIO_CONFIGS[team] || TEAM_RADIO_CONFIGS.ferrari;
   const resolvedName = name.trim() || "PILOTO";
+
   const resolvedText =
     message || text || "Slow button on, copy. We are checking.";
 
   const driverNumber = config.getDriverNumber(resolvedName);
-  const cleanText = resolvedText.replace(QUOTES_REGEX, "").trim();
+  const cleanText = resolvedText.replaceAll(QUOTES_REGEX, "").trim();
 
   const teamStyles = `
     .radio-card {
