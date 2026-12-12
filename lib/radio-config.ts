@@ -12,8 +12,9 @@ export interface TeamRadioConfig {
   shieldSvg: string;
 }
 
-const DRIVER_NUMBER_REGEX = /\d+$/;
+const DRIVER_NUMBER_REGEX = /\d+$/u;
 
+// oxlint-disable-next-line anti-slop/no-known-value-widening -- legacy dynamic team lookup; follow-up refactor moves access behind getTeam()
 export const TEAM_RADIO_CONFIGS: Record<string, TeamRadioConfig> = {
   ferrari: {
     cssVars: {
@@ -25,6 +26,7 @@ export const TEAM_RADIO_CONFIGS: Record<string, TeamRadioConfig> = {
     fallbackDriverNumber: "16",
     getDriverNumber: (name: string) => {
       const matches = name.match(DRIVER_NUMBER_REGEX);
+
       return matches ? matches[0].slice(0, 2) : "16";
     },
     id: "ferrari",
@@ -52,6 +54,7 @@ export const TEAM_RADIO_CONFIGS: Record<string, TeamRadioConfig> = {
     fallbackDriverNumber: "44",
     getDriverNumber: (name: string) => {
       const matches = name.match(DRIVER_NUMBER_REGEX);
+
       return matches ? matches[0].slice(0, 2) : "44";
     },
     id: "mercedes",
@@ -119,6 +122,7 @@ export const TEAM_RADIO_CONFIGS: Record<string, TeamRadioConfig> = {
     fallbackDriverNumber: "33",
     getDriverNumber: (name: string) => {
       const matches = name.match(DRIVER_NUMBER_REGEX);
+
       return matches ? matches[0].slice(0, 2) : "33";
     },
     id: "redbull",

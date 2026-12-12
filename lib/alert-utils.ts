@@ -1,14 +1,12 @@
 import type { ComponentType } from "react";
+
 import { FollowerAlert } from "@/components/alerts/follower-alert";
 import { GiftSubAlert } from "@/components/alerts/gift-sub-alert";
 import { HostAlert } from "@/components/alerts/host-alert";
 import { KickAlert } from "@/components/alerts/kick-alert";
 import { radioAlertStyles } from "@/components/alerts/radio-alert";
-import {
-  type AlertProps,
-  f1LogoSvg,
-  sharedStyles,
-} from "@/components/alerts/shared";
+import { f1LogoSvg, sharedStyles } from "@/components/alerts/shared";
+import type { AlertProps } from "@/components/alerts/shared";
 import { SubAlert } from "@/components/alerts/sub-alert";
 import { TipAlert } from "@/components/alerts/tip-alert";
 import { TEAM_RADIO_CONFIGS } from "@/lib/radio-config";
@@ -23,19 +21,21 @@ export function resolveHeading(
 ): string {
   if (provider === "streamlabs") {
     const defaultTemplateText = `${name} ${text}`.trim();
+
     return template
-      .replace(/\{messageTemplate\}/g, defaultTemplateText.toUpperCase())
-      .replace(/\{userMessage\}/g, message.toUpperCase())
-      .replace(/\{name\}/g, name.toUpperCase())
-      .replace(/\{text\}/g, text.toUpperCase())
-      .replace(/\{message\}/g, message.toUpperCase())
-      .replace(/\{amount\}/g, amount);
+      .replaceAll("{messageTemplate}", defaultTemplateText.toUpperCase())
+      .replaceAll("{userMessage}", message.toUpperCase())
+      .replaceAll("{name}", name.toUpperCase())
+      .replaceAll("{text}", text.toUpperCase())
+      .replaceAll("{message}", message.toUpperCase())
+      .replaceAll("{amount}", amount);
   }
+
   return template
-    .replace(/\{name\}/g, name.toUpperCase())
-    .replace(/\{text\}/g, text.toUpperCase())
-    .replace(/\{message\}/g, message.toUpperCase())
-    .replace(/\{amount\}/g, amount);
+    .replaceAll("{name}", name.toUpperCase())
+    .replaceAll("{text}", text.toUpperCase())
+    .replaceAll("{message}", message.toUpperCase())
+    .replaceAll("{amount}", amount);
 }
 
 export type AlertComponentType = ComponentType<AlertProps> & {
@@ -72,6 +72,7 @@ export function getCombinedBotrixHtml(
   detailTemplate: string
 ) {
   let allowedTeams: string[];
+
   if (radioSkinMode === "specific") {
     allowedTeams = [radioTeam];
   } else if (radioSkinMode === "random-all") {
@@ -82,6 +83,7 @@ export function getCombinedBotrixHtml(
   }
 
   const defaultTeamKey = allowedTeams[0] || "ferrari";
+
   const defaultConfig =
     TEAM_RADIO_CONFIGS[defaultTeamKey] || TEAM_RADIO_CONFIGS.ferrari;
 
@@ -94,7 +96,7 @@ export function getCombinedBotrixHtml(
         fallbackNumber: cfg.fallbackDriverNumber || "16",
         id: cfg.id,
         primary: cfg.cssVars.primary,
-        shieldSvg: cfg.shieldSvg.replace(/\n\s*/g, " ").trim(),
+        shieldSvg: cfg.shieldSvg.replaceAll(/\n\s*/g, " ").trim(),
         wave: cfg.cssVars.wave,
       },
     ])
@@ -244,6 +246,7 @@ export function getCombinedStreamlabsHtml(
   detailTemplate: string
 ) {
   let allowedTeams: string[];
+
   if (radioSkinMode === "specific") {
     allowedTeams = [radioTeam];
   } else if (radioSkinMode === "random-all") {
@@ -254,6 +257,7 @@ export function getCombinedStreamlabsHtml(
   }
 
   const defaultTeamKey = allowedTeams[0] || "ferrari";
+
   const defaultConfig =
     TEAM_RADIO_CONFIGS[defaultTeamKey] || TEAM_RADIO_CONFIGS.ferrari;
 
@@ -266,7 +270,7 @@ export function getCombinedStreamlabsHtml(
         fallbackNumber: cfg.fallbackDriverNumber || "16",
         id: cfg.id,
         primary: cfg.cssVars.primary,
-        shieldSvg: cfg.shieldSvg.replace(/\n\s*/g, " ").trim(),
+        shieldSvg: cfg.shieldSvg.replaceAll(/\n\s*/g, " ").trim(),
         wave: cfg.cssVars.wave,
       },
     ])

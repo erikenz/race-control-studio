@@ -31,6 +31,7 @@ export default function AlertPreviewPage() {
   );
 
   let rawCode = "";
+
   if (provider === "streamlabs") {
     if (allowsMessage) {
       rawCode = getCombinedStreamlabsHtml(
@@ -66,6 +67,7 @@ export default function AlertPreviewPage() {
   }
 
   let compiledCode = rawCode;
+
   if (persistent && !allowsMessage) {
     compiledCode = compiledCode.replace(
       "animation: f1PlayAlert 8s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;",
@@ -80,7 +82,7 @@ export default function AlertPreviewPage() {
   };
 
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-x-hidden bg-grid-pattern bg-slate-955 text-slate-100">
+    <main className="bg-grid-pattern bg-slate-955 relative flex min-h-dvh flex-col overflow-x-hidden text-slate-100">
       <style>{sharedStyles}</style>
 
       {/* Navigation Bar */}

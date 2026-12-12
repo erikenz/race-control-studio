@@ -1,14 +1,10 @@
-import {
-  type AlertProps,
-  F1Logo,
-  f1LogoSvg,
-  fontLink,
-  sharedStyles,
-} from "./shared";
+import { F1Logo, f1LogoSvg, fontLink, sharedStyles } from "./shared";
+import type { AlertProps } from "./shared";
 
 export function KickAlert({ heading, name, text }: AlertProps) {
   const resolvedName = name.trim() || "PILOTO";
   const resolvedText = text || "sent 500 Kicks!";
+
   const resolvedHeading =
     heading || `RACE CONTROL: ${resolvedName.toUpperCase()} KICK INCIDENT`;
 
