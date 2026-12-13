@@ -5,8 +5,7 @@ export function TipAlert({ heading, name, text }: AlertProps) {
   const resolvedName = name.trim() || "PILOTO";
   const resolvedText = text || "tipped";
 
-  const resolvedHeading =
-    heading || `RACE CONTROL: ${resolvedName.toUpperCase()} PIT STOP INCIDENT`;
+  const resolvedHeading = heading || `${resolvedName} tipped $15.00!`;
 
   return (
     <div className="f1-alert-banner">
@@ -36,7 +35,7 @@ TipAlert.getBotrixHtml = (
     </div>
 
     <div class="f1-alert-body">
-      <p class="f1-heading-text" id="alert-heading">${headingTemplate || "RACE CONTROL: {name} PIT STOP INCIDENT"}</p>
+      <p class="f1-heading-text" id="alert-heading">${headingTemplate || "{name} tipped $15.00!"}</p>
       <p class="f1-detail-text" id="alert-detail">${detailTemplate || "{text}"}</p>
     </div>
   </div>
@@ -67,7 +66,7 @@ TipAlert.getStreamlabsHtml = (
       </div>
 
       <div class="f1-alert-body">
-        <div id="alert-message" class="f1-heading-text">${headingTemplate || "RACE CONTROL: {messageTemplate}"}</div>
+        <div id="alert-message" class="f1-heading-text">${headingTemplate || "{messageTemplate}"}</div>
         <div id="alert-detail" class="f1-detail-text">${detailTemplate || "{text}"}</div>
       </div>
     </div>

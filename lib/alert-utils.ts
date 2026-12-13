@@ -56,8 +56,9 @@ export const alertComponents: Record<string, AlertComponentType> = {
 };
 
 export const BG_CLASSES: Record<string, string> = {
-  black: "bg-slate-955",
-  chroma: "bg-[#00ff00]",
+  black: "bg-f1-carbon",
+  chroma: "bg-chroma",
+  grid: "grid-pattern bg-f1-carbon",
 };
 
 export const LOCALES = ["en", "es"];
@@ -375,7 +376,7 @@ export function getCombinedStreamlabsHtml(
             </div>
           </div>
           <div class="f1-alert-body">
-            <div id="alert-message" class="f1-heading-text">${headingTemplate || "RACE CONTROL: {messageTemplate}"}</div>
+            <div id="alert-message" class="f1-heading-text">${headingTemplate || "{messageTemplate}"}</div>
             <div id="alert-detail" class="f1-detail-text">${detailTemplate || "{text}"}</div>
           </div>
         </div>
