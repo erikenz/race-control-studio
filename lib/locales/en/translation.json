@@ -1,20 +1,57 @@
 {
   "header": {
     "title": "Race Control Studio",
-    "studio": "Studio",
-    "instructions": "Instructions"
+    "instructions": "Instructions",
+    "primaryNav": "Integrations"
+  },
+  "integrations": {
+    "available": "Available",
+    "soon": "Soon",
+    "botrix": {
+      "name": "Botrix",
+      "desc": "F1 telemetry-style widgets for Botrix Custom Code. Optimized for Kick, with full support for Twitch, YouTube, and Trovo.",
+      "platforms": "Kick · Twitch · YouTube · Trovo"
+    },
+    "streamlabs": {
+      "name": "Streamlabs",
+      "desc": "F1 telemetry-style widgets for the Streamlabs Alert Box custom HTML/CSS slot.",
+      "platforms": "Alert Box · Custom HTML/CSS"
+    },
+    "streamelements": {
+      "name": "StreamElements",
+      "desc": "Native StreamElements widgets are being built. Follow the repository for release updates.",
+      "platforms": "Custom Widgets · Planned"
+    }
+  },
+  "landing": {
+    "eyebrow": "Formula 1 style · Stream overlays",
+    "title": "Broadcast-grade F1 alerts for your stream.",
+    "subtitle": "Copy-paste HTML widgets that look like official Race Control telemetry — no JavaScript in OBS, no memory leaks, styled the way television does it.",
+    "integrationsTitle": "Choose your integration",
+    "ctaBotrix": "Open Botrix studio",
+    "ctaStreamlabs": "Open Streamlabs studio",
+    "featureSimTitle": "16:9 stream simulator",
+    "featureSimDesc": "Test alerts against a wet-weather F1 background, a green chroma canvas, or solid grids — at true 1920×1080 scale.",
+    "featurePlaceholdersTitle": "Native templating",
+    "featurePlaceholdersDesc": "Botrix variables like {name}, {amount}, {message}, and {text} slot straight into the widget output.",
+    "featureZeroJsTitle": "Zero JS in OBS",
+    "featureZeroJsDesc": "All HTML, inline SVGs, and styles ship in one block, so browser-source widgets stay light and leak-free.",
+    "footerNote": "Race Control Studio is open source under GPL-3.0."
+  },
+  "studio": {
+    "templatesGroup": "Templates",
+    "radioGroup": "Team radio",
+    "alignmentGroup": "Positioning",
+    "copy": "Copy widget HTML",
+    "copied": "Widget HTML copied",
+    "replay": "Replay preview",
+    "resetConfirm": "Confirm reset",
+    "resetData": "Reset data",
+    "showCode": "Show compiled code",
+    "hideCode": "Hide compiled code"
   },
   "sidebar": {
-    "title": "Alert Configurator",
-    "badge": "FORMULA-1",
-    "providerLabel": "Platform Provider",
-    "providerBotrix": "Botrix",
-    "providerStreamlabs": "Streamlabs",
     "testPresets": "Test Alert Presets",
-    "sectionBotrix": "Botrix Variables",
-    "sectionBotrixDesc": "These fields receive values from Botrix. Use <1>{name}</1>, <2>{text}</2>, and <3>{message}</3> placeholders in the heading template below.",
-    "sectionStreamlabs": "Streamlabs Variables",
-    "sectionStreamlabsDesc": "Streamlabs replaces <1>{messageTemplate}</1> with the alert message and <2>{userMessage}</2> with chatter messages. <3>{img}</3> renders the alert image.",
     "variablesSectionTitle": "Variables",
     "variablesSectionDesc": "Template variables are automatically replaced at runtime. Use them in your heading template, e.g.:",
     "varDescName": "Tipper's display name",
@@ -28,24 +65,10 @@
     "varDescBotrixMessage": "User-submitted message",
     "varDescBotrixDisposition": "Botrix disposition class",
     "varDescBotrixTransition": "Botrix transition class",
-    "nameLabel": "Name",
-    "nameDesc": "Maps to the <1>{name}</1> Botrix variable.",
-    "namePlaceholder": "e.g. Test_User",
-    "alertTextLabel": "Alert Text",
-    "alertTextDesc": "Maps to the <1>{text}</1> Botrix variable.",
-    "alertTextPlaceholder": "e.g. stayed with the team for 12 months!",
-    "messageLabel": "Custom User Message (Radio)",
-    "messageDesc": "Maps to the <1>{message}</1> Botrix variable.",
-    "messagePlaceholder": "e.g. This is a test message",
     "messageTemplateLabel": "Message Template / Heading",
-    "messageTemplateDesc": "Maps to <1>{messageTemplate}</1> in Streamlabs Alert Box.",
-    "userMessageLabel": "User Message (Radio)",
-    "userMessageDesc": "Maps to <1>{userMessage}</1> in Streamlabs Alert Box.",
-    "sectionContents": "Alert Contents & Design",
-    "sectionContentsDesc": "Customize the heading text, quick insert tags, and team radio card appearance.",
     "headingTemplateLabel": "Heading Template",
     "headingTemplateDesc": "The first line of the alert banner. Use placeholders to insert dynamic variables.",
-    "headingTemplatePlaceholder": "RACE CONTROL: {name} RENEWAL INCIDENT",
+    "headingTemplatePlaceholder": "{name} just subscribed!",
     "detailTemplateLabel": "Detail / Subtitle Template",
     "detailTemplateDesc": "The second line of the alert banner. Use placeholders for dynamic content.",
     "detailTemplatePlaceholder": "e.g. {text} or {amount}",
@@ -82,7 +105,7 @@
     "streamlabsStep5": "Paste the widget snippet into the <1>HTML</1> tab and keep <3>CSS</3> empty."
   },
   "preview": {
-    "title": "1920x1080 OBS Viewport Monitor",
+    "bgLabel": "Stage background",
     "alignmentGrid": "Alignment Grid",
     "bgChroma": "Chroma",
     "bgGrid": "Grid",
@@ -91,5 +114,9 @@
   "codePanel": {
     "title": "Compiled HTML Export Block",
     "copyBtn": "Copy Output"
+  },
+  "streamelements": {
+    "title": "StreamElements is on the grid",
+    "desc": "Native StreamElements widgets are being built right now. Until then, the Botrix and Streamlabs studios are ready for your alerts."
   }
 }

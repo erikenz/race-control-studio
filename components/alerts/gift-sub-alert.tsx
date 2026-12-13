@@ -5,8 +5,7 @@ export function GiftSubAlert({ heading, name, text }: AlertProps) {
   const resolvedName = name.trim() || "PILOTO";
   const resolvedText = text || "GIFTED SUBSCRIPTIONS";
 
-  const resolvedHeading =
-    heading || `RACE CONTROL: ${resolvedName.toUpperCase()} GIFT INCIDENT`;
+  const resolvedHeading = heading || `${resolvedName} sent a gift sub!`;
 
   return (
     <div className="f1-alert-banner">
@@ -36,7 +35,7 @@ GiftSubAlert.getBotrixHtml = (
     </div>
 
     <div class="f1-alert-body">
-      <p class="f1-heading-text" id="alert-heading">${headingTemplate || "RACE CONTROL: {name} GIFT INCIDENT"}</p>
+      <p class="f1-heading-text" id="alert-heading">${headingTemplate || "{name} sent a gift sub!"}</p>
       <p class="f1-detail-text" id="alert-detail">${detailTemplate || "{text}"}</p>
     </div>
   </div>
@@ -67,7 +66,7 @@ GiftSubAlert.getStreamlabsHtml = (
       </div>
 
       <div class="f1-alert-body">
-        <div id="alert-message" class="f1-heading-text">${headingTemplate || "RACE CONTROL: {messageTemplate}"}</div>
+        <div id="alert-message" class="f1-heading-text">${headingTemplate || "{messageTemplate}"}</div>
         <div id="alert-detail" class="f1-detail-text">${detailTemplate || "{text}"}</div>
       </div>
     </div>

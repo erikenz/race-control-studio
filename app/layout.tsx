@@ -1,39 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Geist,
-  Geist_Mono,
-  Inter,
-  Montserrat,
-  Orbitron,
-} from "next/font/google";
+import { Geist, Geist_Mono, Titillium_Web } from "next/font/google";
 
 import { LangSetter } from "@/components/lang-setter";
 
 import "./globals.css";
 
-const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
+// UI text runs in Geist for comfortable reading; Titillium Web (formula1.com's
+// face) is reserved for display headings, where its angular cuts read as brand.
+const geistSans = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist-sans",
+});
+
+const titillium = Titillium_Web({
+  subsets: ["latin"],
+  variable: "--font-titillium",
+  weight: ["400", "600", "700"],
+});
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["400", "500", "600", "700", "800", "900"],
-});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-  weight: ["900"],
-});
-
-const orbitron = Orbitron({
-  subsets: ["latin"],
-  variable: "--font-orbitron",
-  weight: ["900"],
 });
 
 export const metadata: Metadata = {
@@ -44,11 +31,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "light dark",
-  themeColor: [
-    { color: "white", media: "(prefers-color-scheme: light)" },
-    { color: "black", media: "(prefers-color-scheme: dark)" },
-  ],
+  colorScheme: "dark",
+  themeColor: "#15151E",
 };
 
 export default function RootLayout({
@@ -58,7 +42,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${montserrat.variable} ${orbitron.variable}`}
+      className={`${geistSans.variable} ${titillium.variable} ${geistMono.variable}`}
       lang="en"
     >
       <body className="font-sans antialiased">
